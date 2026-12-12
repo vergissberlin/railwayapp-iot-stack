@@ -1,0 +1,78 @@
+# Local development / CI. Mirrors the Railway template wiring (private network = compose network).
+# Usage: cp .env.example .env && docker compose up --build
+services:
+  mosquitto:
+    build: ./mosquitto
+    environment:
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASS: ${MQTT_PASS}
+    ports: ["1883:1883"]
+    volumes: [mosquitto-data:/mosquitto/data]
+
+  influxdb:
+    build: ./influxdb
+    environment:
+      PORT: "8086"
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN}
+    ports: ["8086:8086"]
+    volumes: [influxdb-data:/var/lib/influxdb2]
+
+  telegraf:
+    build: ./telegraf
+    depends_on: [mosquitto, influxdb]
+    environment:
+      PORT: "8080"
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASS: ${MQTT_PASS}
+      MQTT_TOPIC: iot/+/telemetry
+      INFLUXDB_URL: http://influxdb:8086
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
+      INFLUXDB_ORG: ${INFLUXDB_ORG}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET}
+    restart: on-failure
+
+  grafana:
+    build: ./grafana
+    depends_on: [influxdb]
+    environment:
+      PORT: "3000"
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      INFLUXDB_URL: http://influxdb:8086
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
+      INFLUXDB_ORG: ${INFLUXDB_ORG}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET}
+    ports: ["3000:3000"]
+    volumes: [grafana-data:/var/lib/grafana]
+
+  nodered:
+    build: ./nodered
+    depends_on: [mosquitto]
+    environment:
+      PORT: "1880"
+      NODE_RED_USERNAME: ${NODE_RED_USERNAME}
+      NODE_RED_PASSWORD: ${NODE_RED_PASSWORD}
+      NODE_RED_CREDENTIAL_SECRET: ${NODE_RED_CREDENTIAL_SECRET}
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASS: ${MQTT_PASS}
+      INFLUXDB_URL: http://influxdb:8086
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
+      INFLUXDB_ORG: ${INFLUXDB_ORG}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET}
+    ports: ["1880:1880"]
+    volumes: [nodered-data:/data]
+
+volumes:
+  mosquitto-data:
+  influxdb-data:
+  grafana-data:
+  nodered-data:

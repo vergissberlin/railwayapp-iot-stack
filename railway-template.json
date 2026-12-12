@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vergissberlin/railway/main/docs/railway-template.schema.json",
+  "schemaVersion": 1,
+  "project": "railwayapp-iot-stack",
+  "repo": "vergissberlin/railwayapp-iot-stack",
+  "displayName": "IoT Stack (MQTT, Telegraf, InfluxDB, Grafana, Node-RED)",
+  "publishedCode": "iot-stack",
+  "image": "https://raw.githubusercontent.com/vergissberlin/railwayapp-iot-stack/main/template-header.svg",
+  "description": "MQTT broker with auth, Telegraf, InfluxDB 2, Grafana with a provisioned dashboard and Node-RED. Ready for IoT sensor data.",
+  "workspaceAutomation": false
+}

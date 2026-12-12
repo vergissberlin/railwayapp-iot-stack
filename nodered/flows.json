@@ -1,0 +1,123 @@
+[
+  {
+    "id": "iot-tab",
+    "type": "tab",
+    "label": "IoT starter",
+    "disabled": false,
+    "info": "Starter flow for the Railway IoT stack. The MQTT broker settings come from Railway variables (MQTT_HOST, MQTT_PORT, MQTT_USER, MQTT_PASS)."
+  },
+  {
+    "id": "iot-broker",
+    "type": "mqtt-broker",
+    "name": "Mosquitto (Railway private network)",
+    "broker": "${MQTT_HOST}",
+    "port": "1883",
+    "clientid": "nodered-railway",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "iot-in",
+    "type": "mqtt in",
+    "z": "iot-tab",
+    "name": "iot/#",
+    "topic": "iot/#",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "iot-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "iot-debug"
+      ]
+    ]
+  },
+  {
+    "id": "iot-debug",
+    "type": "debug",
+    "z": "iot-tab",
+    "name": "telemetry",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 340,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "iot-demo",
+    "type": "inject",
+    "z": "iot-tab",
+    "name": "Demo sensor (enable to simulate)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "30",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "iot/demo/telemetry",
+    "payload": "{\"temperature\": 21.5, \"humidity\": 48}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 160,
+    "wires": [
+      [
+        "iot-out"
+      ]
+    ],
+    "d": true
+  },
+  {
+    "id": "iot-out",
+    "type": "mqtt out",
+    "z": "iot-tab",
+    "name": "",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "iot-broker",
+    "x": 420,
+    "y": 160,
+    "wires": []
+  }
+]
