@@ -4,9 +4,9 @@
 
 Deploy a complete IoT data pipeline on railway.app with a single click: **Mosquitto** (MQTT) → **Telegraf** → **InfluxDB 2** → **Grafana**, plus **Node-RED** for flows and automation.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/8cRepm?referralCode=2_sIT9&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana?referralCode=2_sIT9&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-> Template: [railway.com/deploy/8cRepm](https://railway.com/deploy/8cRepm)
+> Template: [railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana](https://railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana)
 
 # Deploy and Host IoT Stack
 
@@ -128,7 +128,7 @@ A ChirpStack v4 variant (needs Postgres, Redis and the MQTT broker) is documente
 
 ## 📌 Status
 
-The Railway template is [8cRepm](https://railway.com/deploy/8cRepm). Without the template, create the five services from this repository (root directories `mosquitto`, `telegraf`, `influxdb`, `grafana`, `nodered`).
+The Railway template is [iot-stack-mqtt-telegraf-influxdb-grafana](https://railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana). Without the template, create the five services from this repository (root directories `mosquitto`, `telegraf`, `influxdb`, `grafana`, `nodered`).
 
 ## 🐳 Local Development
 
