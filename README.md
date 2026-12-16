@@ -8,6 +8,44 @@ Deploy a complete IoT data pipeline on railway.app with a single click: **Mosqui
 
 > Template: [railway.com/deploy/8cRepm](https://railway.com/deploy/8cRepm)
 
+# Deploy and Host IoT Stack
+
+This template deploys five services that are already connected over Railway's private network: **Mosquitto** (MQTT broker), **Telegraf** (subscribes to MQTT and writes to InfluxDB), **InfluxDB 2** (time-series database), **Grafana** (dashboards) and **Node-RED** (flows). Devices reach the broker through a Railway TCP proxy with username and password.
+
+## About Hosting IoT Stack
+
+Every stateful component runs as its own service with a persistent volume, a pinned image version and a health check. Grafana, Node-RED and InfluxDB get public HTTPS domains; Telegraf stays private. The InfluxDB datasource and a sample dashboard are provisioned in Grafana, and Node-RED starts with a starter flow that is already connected to the broker. All passwords and the InfluxDB token are generated at deploy time and shared between services through Railway variable references.
+
+## Why Deploy IoT Stack on Railway
+
+* One click instead of wiring five services, configs, credentials and volumes by hand
+* Authenticated MQTT over a TCP proxy, so devices on the internet can publish with credentials
+* Ready-made pipeline MQTT → Telegraf → InfluxDB → Grafana, no manual datasource setup
+* Node-RED included for decoding, alerting and automation flows
+* Pinned versions, Renovate update PRs and Release-Please releases
+
+## Common Use Cases
+
+* Collect and visualise sensor data from ESP32, Raspberry Pi or industrial gateways
+* Home automation dashboards and flows
+* Prototyping IoT products and proofs of concept
+* Teaching MQTT, time-series databases and dashboards
+* A base for LoRaWAN setups that forward to MQTT (see the ChirpStack notes)
+
+## Dependencies for IoT Stack
+
+| Service | Image | Port(s) | Volume |
+| --- | --- | --- | --- |
+| Mosquitto | `eclipse-mosquitto:2.0.23` | 1883 (TCP proxy) | `/mosquitto/data` |
+| Telegraf | `telegraf:1.39.3` | 8080 (private health) | – |
+| InfluxDB | `influxdb:2.7.12` | 8086 (public) | `/var/lib/influxdb2` |
+| Grafana | `grafana/grafana-oss:13.0.2` | 3000 (public) | `/var/lib/grafana` |
+| Node-RED | `nodered/node-red:4.1.18-22` | 1880 (public) | `/data` |
+
+### Deployment Dependencies
+
+* [Eclipse Mosquitto](https://mosquitto.org/), [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/), [InfluxDB](https://www.influxdata.com/), [Grafana](https://grafana.com/oss/grafana/), [Node-RED](https://nodered.org/)
+
 ## ✨ Features
 
 * Authenticated MQTT broker (Mosquitto 2.0) reachable from the internet over a **Railway TCP proxy** (Railway has no UDP, so MQTT over TCP only)
