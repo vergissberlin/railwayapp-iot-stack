@@ -1,4 +1,4 @@
-ARG version=1.39.3
+ARG version=1.41.0
 
 FROM telegraf:${version}
 
