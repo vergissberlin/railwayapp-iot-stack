@@ -1,4 +1,4 @@
-ARG version=4.1.18-22
+ARG version=4.1.20-22
 
 FROM nodered/node-red:${version}
 
