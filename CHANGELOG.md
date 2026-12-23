@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/vergissberlin/railwayapp-iot-stack/compare/v1.0.0...v1.0.1) (2026-12-23)
+
+
+### Documentation
+
+* absolute template header URL, square logo and clean deploy button ([f356929](https://github.com/vergissberlin/railwayapp-iot-stack/commit/f356929bac35dc32ce449d6beb33b41e7dd667a0))
+* fix template header (absolute banner URL, logo, deploy button) ([f8548d1](https://github.com/vergissberlin/railwayapp-iot-stack/commit/f8548d104869bc8dd1d8789d4d4a563e7cbba317))
+
 ## 1.0.0 (2026-12-16)
 
 
