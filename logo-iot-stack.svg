@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="IoT Stack">
+  <rect width="512" height="512" rx="96" fill="#0d1117"/>
+  <g fill="none" stroke-linecap="round" stroke-width="22">
+    <path d="M150 196a150 150 0 0 1 212 0" stroke="#3C5280"/>
+    <path d="M190 240a92 92 0 0 1 132 0" stroke="#22ADF6"/>
+    <path d="M228 282a38 38 0 0 1 56 0" stroke="#F46800"/>
+  </g>
+  <circle cx="256" cy="324" r="22" fill="#F46800"/>
+  <rect x="126" y="372" width="260" height="22" rx="11" fill="#8F0000"/>
+</svg>

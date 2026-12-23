@@ -1,12 +1,12 @@
 # IoT Stack for railway.app
 
-![Template Header](./template-header.svg)
+![Template Header](https://raw.githubusercontent.com/vergissberlin/railwayapp-iot-stack/main/template-header.svg)
 
 Deploy a complete IoT data pipeline on railway.app with a single click: **Mosquitto** (MQTT) → **Telegraf** → **InfluxDB 2** → **Grafana**, plus **Node-RED** for flows and automation.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana?referralCode=2_sIT9&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana?referralCode=2_sIT9)
 
-> Template: [railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana](https://railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana)
+> Template: [railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana](https://railway.com/deploy/iot-stack-mqtt-telegraf-influxdb-grafana?referralCode=2_sIT9)
 
 # Deploy and Host IoT Stack
 
