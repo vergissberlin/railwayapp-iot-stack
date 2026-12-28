@@ -1,4 +1,4 @@
-ARG version=2.7.12
+ARG version=2.10.3
 
 FROM influxdb:${version}
 
